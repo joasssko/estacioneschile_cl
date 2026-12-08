@@ -6,10 +6,12 @@
  * modo oscuro del tema, tamaño dinámico de la tarjeta).
  */
 
-const CARD_VERSION = '1.3.1';
+const CARD_VERSION = '1.3.3';
+// Ruta estática registrada por la integración (igual que CARD_URL_BASE en const.py).
+const CARD_URL_BASE = '/estacioneschile_cl_local';
 const LEAFLET_VERSION = '1.9.4';
-const LEAFLET_JS = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`;
-const LEAFLET_CSS = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`;
+const LEAFLET_JS = `${CARD_URL_BASE}/leaflet/leaflet.js?v=${LEAFLET_VERSION}`;
+const LEAFLET_CSS = `${CARD_URL_BASE}/leaflet/leaflet.css?v=${LEAFLET_VERSION}`;
 const DEFAULT_CENTER = [-33.4489, -70.6693]; // Santiago
 const DEFAULT_CONSUMPTION = 14; // km/l
 const FUELS = ['93', '95', '97', 'Diesel', 'Kerosene', 'GLP', 'GNC', 'Bluemax'];
@@ -38,7 +40,8 @@ const formatClp = (value) => `$${Number(value).toLocaleString('es-CL')}`;
 /**
  * Carga Leaflet una sola vez para todas las tarjetas de la página.
  * El frontend de Home Assistant no expone su propia copia de Leaflet (window.L),
- * así que la tarjeta trae la suya, fijada a una versión concreta.
+ * así que la tarjeta sirve la copia empaquetada en www/leaflet/ (versión fija),
+ * desde la propia instancia de Home Assistant, sin CDN externos.
  */
 function loadLeaflet() {
   if (window.L && window.L.map) return Promise.resolve(window.L);
@@ -1003,7 +1006,7 @@ if (!customElements.get('estacioneschile-card')) {
     name: 'Estaciones de Combustible Chile',
     description: 'Muestra las estaciones chilenas más cercanas en un mapa y una lista con precios de combustibles.',
     preview: true,
-    documentationURL: 'https://github.com/joasssko/hacs_estacioneschile_cl',
+    documentationURL: 'https://github.com/joasssko/estacioneschile_cl',
   });
 
   console.info(

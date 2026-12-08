@@ -5,7 +5,7 @@ LOGGER = logging.getLogger(__package__)
 
 DOMAIN = "estacioneschile_cl"
 PLATFORMS = ["geo_location", "sensor"]
-VERSION = "1.3.0"
+VERSION = "1.3.3"
 
 # Source name of the geo_location entities (used by the native map card)
 GEO_SOURCE = DOMAIN

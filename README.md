@@ -27,7 +27,7 @@ Los datos se obtienen de forma dinámica y actualizada directamente de la API p�
 **Requisitos**: Home Assistant 2025.2 o superior.
 
 ### 1. Instalar la Integración
-**Con HACS (recomendado)**: en HACS abre el menú de tres puntos -> **Repositorios personalizados**, agrega `https://github.com/joasssko/hacs_estacioneschile_cl` con la categoría **Integración** y luego descarga **Estaciones de combustible y servicios en Chile**.
+**Con HACS (recomendado)**: en HACS abre el menú de tres puntos -> **Repositorios personalizados**, agrega `https://github.com/joasssko/estacioneschile_cl` con la categoría **Integración** y luego descarga **Estaciones de combustible y servicios en Chile**.
 
 **Manual**: coloca el directorio `custom_components/estacioneschile_cl` dentro de la carpeta `config/custom_components/` de tu instancia de Home Assistant.
 
@@ -145,3 +145,7 @@ La tarjeta funciona en la vista **Secciones** (ocupa el ancho completo por defec
 ## Licencia
 
 Distribuido bajo la licencia [MIT](LICENSE).
+
+## Licencias de terceros
+
+La tarjeta incluye [Leaflet](https://leafletjs.com/) 1.9.4 (copyright Volodymyr Agafonkin, CloudMade y colaboradores), distribuido bajo la licencia BSD-2-Clause; ver [`www/leaflet/LICENSE`](custom_components/estacioneschile_cl/www/leaflet/LICENSE). 
